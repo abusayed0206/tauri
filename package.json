@@ -4,9 +4,12 @@
   "version": "0.1.0",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   },
   "scripts": {
+    "setup": "node scripts/store.mjs setup",
+    "store:check": "node scripts/store.mjs check",
+    "test": "node --test scripts/store.test.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
@@ -16,20 +19,20 @@
     "tauri:build": "tauri build",
     "tauri:build:debug": "tauri build --debug",
     "tauri:icon": "tauri icon",
-    "msix:build": "tauri-windows-bundle build",
-    "msix:build:multi": "tauri-windows-bundle build --arch x64,arm64",
-    "msix:build:debug": "tauri-windows-bundle build --debug",
+    "msix:build": "tauri-windows-bundle build --runner npm",
+    "msix:build:multi": "tauri-windows-bundle build --runner npm --arch x64,arm64",
+    "msix:build:debug": "tauri-windows-bundle build --runner npm --debug",
     "msix:init": "tauri-windows-bundle init"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2",
-    "@tauri-apps/plugin-opener": "^2"
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-opener": "^2.7.3"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2",
-"@types/node": "^26",
-    "vite": "^8.1.4",
+    "@choochmeque/tauri-windows-bundle": "^0.1.29",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
     "typescript": "~7.0.2",
-    "@choochmeque/tauri-windows-bundle": "^0.1.28"
+    "vite": "^8.4.2"
   }
 }

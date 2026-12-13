@@ -1,13 +1,13 @@
 name: CI
 
-# Runs on every push and pull request to catch issues before they land.
-# The release pipeline (.github/workflows/release.yml) is separate and
-# only triggers on v* tags.
-
 on:
+  workflow_dispatch:
   push:
     branches: [main, master]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   # ── Frontend: typecheck + build ───────────────────────────────────
@@ -15,16 +15,19 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Test setup scripts
+        run: npm test
 
       - name: Typecheck
         run: npm run typecheck
@@ -37,7 +40,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
@@ -56,8 +59,8 @@ jobs:
 
       - name: Clippy
         working-directory: src-tauri
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --locked --all-targets -- -D warnings
 
       - name: Tests
         working-directory: src-tauri
-        run: cargo test
+        run: cargo test --locked
