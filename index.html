@@ -2,42 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="/src/styles.css" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MyApp</title>
-    <script type="module" src="/src/main.ts" defer></script>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.ts"></script>
   </head>
-
   <body>
-    <main class="container">
-      <h1>Welcome to Tauri</h1>
-
-      <div class="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/src/assets/vite.svg" class="logo vite" alt="Vite logo" />
-        </a>
-        <a href="https://tauri.app" target="_blank">
-          <img
-            src="/src/assets/tauri.svg"
-            class="logo tauri"
-            alt="Tauri logo"
-          />
-        </a>
-        <a href="https://www.typescriptlang.org/docs" target="_blank">
-          <img
-            src="/src/assets/typescript.svg"
-            class="logo typescript"
-            alt="typescript logo"
-          />
-        </a>
-      </div>
-      <p>Click on the Tauri logo to learn more about the framework</p>
-
-      <form class="row" id="greet-form">
-        <input id="greet-input" placeholder="Enter a name..." />
-        <button type="submit">Greet</button>
+    <main>
+      <header>
+        <img src="/src/assets/tauri.svg" width="36" height="36" alt="" />
+        <strong>Tauri starter</strong>
+        <span id="runtime"></span>
+      </header>
+      <h1>Say hello</h1>
+      <p id="description">Send your name to the Rust command and see its reply.</p>
+      <form id="greet-form">
+        <label for="greet-input">Your name</label>
+        <div class="controls">
+          <input id="greet-input" autocomplete="given-name" required maxlength="80"
+                 pattern=".*\S.*" title="Enter a name with at least one non-space character." />
+          <button type="submit">Greet</button>
+        </div>
+        <output for="greet-input" aria-live="polite"></output>
       </form>
-      <p id="greet-msg"></p>
+      <nav aria-label="Documentation">
+        <a href="https://v2.tauri.app/develop/calling-rust/" target="_blank" rel="noopener noreferrer">Calling Rust ↗</a>
+        <a href="https://vite.dev/guide/" target="_blank" rel="noopener noreferrer">Vite guide ↗</a>
+        <a href="https://www.typescriptlang.org/docs/" target="_blank" rel="noopener noreferrer">TypeScript docs ↗</a>
+      </nav>
+      <div role="alert"></div>
     </main>
   </body>
 </html>

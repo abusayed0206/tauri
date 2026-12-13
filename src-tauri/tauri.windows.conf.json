@@ -5,9 +5,11 @@
   "bundle": {
     "publisher": "CN=YourName",
     "windows": {
-      "certificateThumbprint": null,
       "digestAlgorithm": "sha256",
       "timestampUrl": "http://timestamp.digicert.com"
-    }
+    },
+    "targets": [
+      "nsis"
+    ]
   }
 }
