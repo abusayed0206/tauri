@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Audit application and build dependencies
+        run: npm audit --audit-level=moderate
+
       - name: Test setup scripts
         run: npm test
 
